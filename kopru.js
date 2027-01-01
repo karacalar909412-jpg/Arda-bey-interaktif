@@ -65,6 +65,17 @@ http.createServer((req, res) => {
   const ad = (url.searchParams.get("user") || "").replace("@", "").trim().toLowerCase();
   const gecerli = /^[a-z0-9._]{2,24}$/.test(ad);
   const bitir = (kod, tur, veri) => { res.writeHead(kod, { "Content-Type": tur }); res.end(veri); };
+  // Site üst alanındaki görselleri doğrudan sun.
+  const GORSELLER = {
+    "/ardabeyy16-logo.jpg": "ardabeyy16-logo.jpg",
+    "/tiktok-profile.jpg": "tiktok-profile.jpg"
+  };
+  if (GORSELLER[url.pathname]) {
+    const dosya = __dirname + "/" + GORSELLER[url.pathname];
+    if (!fs.existsSync(dosya)) return bitir(404, "text/plain; charset=utf-8", "Görsel bulunamadı");
+    res.writeHead(200, { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=3600" });
+    return fs.createReadStream(dosya).pipe(res);
+  }
   if (url.pathname === "/ping") return bitir(200, "text/plain", "ok");
   if (url.pathname === "/manifest.webmanifest") return bitir(200, "application/manifest+json", UYGULAMA);
   if (url.pathname === "/ikon-192.png") return bitir(200, "image/png", Buffer.from(IKON[192], "base64"));
