@@ -13,7 +13,7 @@ input,select{border:2px solid #c9dccd;background:#fff;color:#10281a}.btn{border:
 footer{text-align:center;color:#6d8275;font-size:13px;margin-top:24px}footer a{color:#0b6b3a;font-weight:700}
 </style>${govde}<footer>Bu site @ardabeyy16 tarafından yapıldı 💚🤍<br><a href="https://www.tiktok.com/@ardabeyy16" target="_blank" rel="noopener">TikTok’ta takip et</a></footer></html>`;
 
-const menu = bas => kabuk("@ardabeyy16 Oyunları", bas, `<header><h1>@ardabeyy16<br>Oyunları</h1><p>TikTok canlı yayınında izleyicilerinle oyna</p></header>
+const menu = bas => kabuk("@ardabeyy16 Oyunları", bas, `<header style="background:#000;text-align:center;padding:12px"><img src="/logo/site" alt="@ardabeyy16 interaktif oyunlar" style="width:100%;max-width:340px;display:block;margin:auto"></header>
 <main><h2>Oyna</h2>${Object.entries(OYUNLAR).map(([k, o]) => `<a class="oyun" href="?oyun=${k}"><i>${o.ikon}</i><span><b>${o.ad}</b>${o.bilgi}</span></a>`).join("")}
 <h2 style="margin-top:22px">Sırada</h2><div class="liste">${"<div>Yakında</div>".repeat(6)}</div></main>`);
 
